@@ -1,0 +1,106 @@
+/* ======================
+    APPLICATION SHELL
+====================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+}
+
+.app__main {
+  flex: 1;
+  width: 100%;
+}
+
+/* =========================
+    PAGE CONTAINER
+========================= */
+
+.page-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* ========================
+    SECTION LAYOUT
+======================== */
+
+.section {
+  padding-block: var(--space-12);
+}
+
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.section__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.section__description {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+
+  transition: color var(--transition-fast);
+}
+
+.section__link:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ==========================
+    MOVIE GRID
+===========================*/
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+/* ==========================
+    RESPONSIVE LAYOUT
+========================== */
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .section__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .section__header {
+    align-items: flex-start;
+  }
+}

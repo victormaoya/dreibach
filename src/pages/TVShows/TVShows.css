@@ -1,0 +1,111 @@
+/* Copied */
+
+.tv-shows-page {
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.tv-shows-page__header {
+  margin-bottom: 36px;
+}
+
+.tv-shows-page__eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.tv-shows-page__title {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.tv-shows-page__description {
+  max-width: 540px;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.tv-shows-page__controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.tv-shows-page__genre,
+.tv-shows-page__sort {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tv-shows-page__controls label {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tv-shows-page__controls select {
+  min-width: 190px;
+  padding: 11px 36px 11px 13px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.tv-shows-page__controls select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.tv-shows-page__results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tv-shows-page__results-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tv-shows-page__results-count {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}
+
+.tv-shows-page__empty {
+  padding: 64px 20px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .tv-shows-page {
+    padding-top: 32px;
+  }
+
+  .tv-shows-page__controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tv-shows-page__controls select {
+    width: 100%;
+  }
+}
