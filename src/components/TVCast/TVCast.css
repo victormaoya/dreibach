@@ -1,0 +1,89 @@
+.tv-cast {
+  width: min(88%, 1200px);
+  margin: var(--space-12) auto 0;
+}
+
+.tv-cast__header {
+  margin-bottom: var(--space-6);
+}
+
+.tv-cast__header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.tv-cast__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 32px 24px;
+}
+
+.tv-cast__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.tv-cast__portrait {
+  width: min(100%, 140px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-surface);
+  display: grid;
+  place-items: center;
+}
+
+.tv-cast__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.tv-cast__person:hover .tv-cast__portrait img {
+  transform: scale(1.05);
+}
+
+.tv-cast__portrait span {
+  color: var(--color-muted);
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.tv-cast__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.tv-cast__info h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tv-cast__info p {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .tv-cast__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .tv-cast__portrait {
+    width: min(100%, 130px);
+  }
+}

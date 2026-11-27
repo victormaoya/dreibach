@@ -38,7 +38,7 @@ function MovieDetails() {
 
         setMovie(data)
       } catch (error) {
-        if (error.name === 'Abort Error' || controller.signal.aborted) {
+        if (error.name === 'AbortError' || controller.signal.aborted) {
           return
         }
 

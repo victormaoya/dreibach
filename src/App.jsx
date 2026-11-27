@@ -2,11 +2,12 @@ import { Routes, Route } from 'react-router'
 
 import Navbar from './components/Navbar/Navbar'
 import Home from './pages/Home'
-import Watchlist from './pages/Watchlist/Watchlist'
-import MovieDetails from './pages/MovieDetails/MovieDetails'
-import ScrollManager from './components/ScrollManager/ScrollManager'
 import Movies from './pages/Movies/Movies'
+import MovieDetails from './pages/MovieDetails/MovieDetails'
 import TVShows from './pages/TVShows/TVShows'
+import TVDetails from './pages/TVDetails/TVDetails'
+import Watchlist from './pages/Watchlist/Watchlist'
+import ScrollManager from './components/ScrollManager/ScrollManager'
 
 import './App.css'
 
@@ -38,6 +39,8 @@ function App() {
           <Route path='/movies/:movieId' element={<MovieDetails />} />
 
           <Route path='/tv-shows' element={<TVShows />} />
+
+          <Route path='/tv-shows/:tvId' element={<TVDetails />} />
 
           <Route path='/watchlist' element={<Watchlist />} />
 

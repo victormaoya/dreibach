@@ -55,8 +55,16 @@ export async function getDiscoverMoviePool({
 
   const responses = await Promise.all(requests)
 
+  const uniqueMovies = [
+    ...new Map(
+      responses
+        .flatMap((response) => response.results)
+        .map((movie) => [movie.id, movie]),
+    ).values(),
+  ]
+
   return {
-    results: responses.flatMap((response) => response.results),
+    results: uniqueMovies,
     totalResults: responses[0]?.total_results || 0,
   }
 }

@@ -1,0 +1,251 @@
+.tv-seasons {
+  width: min(88%, 1200px);
+  margin: var(--space-12) auto 0;
+}
+
+.tv-seasons__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.tv-seasons__header h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+}
+
+.tv-seasons__select {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tv-seasons__select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Season Overview */
+
+.tv-seasons__overview {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.tv-seasons__poster {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.tv-seasons__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tv-seasons__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.tv-seasons__info h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+}
+
+.tv-seasons__info p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.tv-seasons__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+/* Episodes */
+
+.tv-seasons__episodes {
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-seasons__episode {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tv-seasons__episode:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.tv-seasons__episode-still {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.tv-seasons__episode-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.tv-seasons__episode:hover .tv-seasons__episode-still img {
+  transform: scale(1.04);
+}
+
+.tv-seasons__episode-still span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.tv-seasons__episode-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.tv-seasons__episode-info h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+}
+
+.tv-seasons__episode-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.tv-seasons__episode-info p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .tv-seasons__overview {
+    grid-template-columns: 140px 1fr;
+    gap: var(--space-4);
+  }
+
+  .tv-seasons__episode {
+    grid-template-columns: 190px 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 600px) {
+  .tv-seasons__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tv-seasons__select {
+    width: 100%;
+  }
+
+  .tv-seasons__overview {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-seasons__poster {
+    width: 140px;
+  }
+
+  .tv-seasons__episode {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .tv-seasons__episode-still {
+    width: 100%;
+  }
+}
+
+/* Interaction States */
+
+.tv-seasons__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 120px;
+  padding: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.tv-seasons__state--error {
+  color: var(--color-muted);
+  flex-direction: column;
+}
+
+.tv-seasons__loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: tv-seasons-spin 0.8s linear infinite;
+}
+
+@keyframes tv-seasons-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tv-seasons__retry {
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-primary);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.tv-seasons__retry:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.tv-seasons__retry:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

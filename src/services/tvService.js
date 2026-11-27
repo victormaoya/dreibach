@@ -70,8 +70,16 @@ export async function getDiscoverTVPool({ genreId, pages = 10, signal } = {}) {
 
   const responses = await Promise.all(requests)
 
+  const uniqueShows = [
+    ...new Map(
+      responses
+        .flatMap((response) => response.results)
+        .map((show) => [show.id, show]),
+    ).values(),
+  ]
+
   return {
-    results: responses.flatMap((response) => response.results),
+    results: uniqueShows,
     totalResults: responses[0]?.total_results || 0,
   }
 }
@@ -123,6 +131,39 @@ export function normalizeTVDetails(show) {
     rating: show.vote_average,
     voteCount: show.vote_count,
     popularity: show.popularity,
+
+    creators: (show.created_by || []).map((person) => ({
+      id: person.id,
+      name: person.name,
+      profile: person.profile_path
+        ? `https://image.tmdb.org/t/p/w185${person.profile_path}`
+        : null,
+    })),
+
+    crew: (show.aggregate_credits?.crew || [])
+      .filter((person) =>
+        ['Directing', 'Writing', 'Production'].includes(person.department),
+      )
+      .slice(0, 12)
+      .map((person) => ({
+        id: person.id,
+        name: person.name,
+        department: person.department,
+        jobs: person.jobs?.map((job) => job.job) || [],
+        profile: person.profile_path
+          ? `https://image.tmdb.org/t/p/w185${person.profile_path}`
+          : null,
+      })),
+
+    cast: (show.aggregate_credits?.cast || []).slice(0, 20).map((person) => ({
+      id: person.id,
+      name: person.name,
+      character: person.roles?.[0]?.character || 'Unknown',
+      profile: person.profile_path
+        ? `https://image.tmdb.org/t/p/w185${person.profile_path}`
+        : null,
+      episodeCount: person.total_episode_count,
+    })),
 
     genres: (show.genres || []).map((genre) => genre.name),
 
