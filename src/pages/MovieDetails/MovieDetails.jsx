@@ -1,13 +1,44 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router'
-import { ChevronLeft } from 'lucide-react'
+import {
+  ChevronLeft,
+  BookmarkPlus,
+  BookmarkCheck
+} from 'lucide-react'
 
 import { getMovieDetails } from '../../services/movieService'
+import { useWatchlist } from '../../context/WatchlistContext'
+
 import './MovieDetails.css'
 
 function MovieDetails() {
   const navigate = useNavigate()
   const location = useLocation()
+  const { movieId } = useParams()
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist()
+
+  const [movie, setMovie] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
+
+  const movieSaved = movie ? isInWatchlist(movie.id, 'movie') : false
+
+  function handleWatchlistToggle() {
+    if (movieSaved) {
+      removeFromWatchlist(movie.id, 'movie')
+      return
+    }
+
+    addToWatchlist({
+      id: movie.id,
+      title: movie.title,
+      year: movie.year,
+      poster: movie.poster,
+      rating: movie.rating,
+      mediaType: 'movie',
+    })
+  }
 
   function handleBack() {
     if (location.state?.fromDreibach) {
@@ -16,13 +47,6 @@ function MovieDetails() {
       navigate('/')
     }
   }
-
-  const { movieId } = useParams()
-
-  const [movie, setMovie] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -164,6 +188,23 @@ function MovieDetails() {
           <span>Status</span>
           <strong>{movie.status || 'Unknown'}</strong>
         </div>
+      </section>
+
+      <section className='movie-details__actions'>
+        <button
+          className='action-button'
+          type='button'
+          onClick={handleWatchlistToggle}
+          aria-pressed={movieSaved}
+        >
+          {movieSaved ? (
+            <BookmarkCheck size={18} />
+          ) : (
+            <BookmarkPlus size={18} />
+          )}
+
+          {movieSaved ? 'In Watchlist' : 'Add to Watchlist'}
+        </button>
       </section>
 
       <section className='movie-genres'>

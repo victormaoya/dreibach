@@ -16,6 +16,19 @@ export async function getTrendingMovies({ page = 1, signal } = {}) {
   return requestTMDB(`/trending/movie/day?page=${page}`, { signal })
 }
 
+export async function getTrendingMedia({ page = 1, signal } = {}) {
+  const data = await requestTMDB(`/trending/all/day?page=${page}`, {
+    signal,
+  })
+
+  return {
+    ...data,
+    results: (data.results || []).filter(
+      (item) => item.media_type === 'movie' || item.media_type === 'tv',
+    ),
+  }
+}
+
 export async function getDiscoverMovies({
   page = 1,
   genreId,
@@ -140,4 +153,40 @@ export async function getMovieDetails(movieId, { signal } = {}) {
         : null,
     })),
   }
+}
+
+export async function searchMedia(query, { page = 1, signal } = {}) {
+  const params = new URLSearchParams({
+    query: query.trim(),
+    page: String(page),
+    include_adult: 'false',
+  })
+
+  const data = await requestTMDB(`/search/multi?${params}`, { signal })
+
+  return {
+    ...data,
+    results: (data.results || []).filter(
+      (item) => item.media_type === 'movie' || item.media_type === 'tv',
+    ),
+  }
+}
+
+export function normalizeMediaResults(results) {
+  return results.map((item) => {
+    const isMovie = item.media_type === 'movie'
+    const releaseDate = isMovie ? item.release_date : item.first_air_date
+
+    return {
+      id: item.id,
+      title: isMovie ? item.title : item.name,
+      year: releaseDate ? releaseDate.slice(0, 4) : 'Unknown',
+      mediaType: item.media_type,
+      poster: item.poster_path ? `${IMAGE_BASE_URL}${item.poster_path}` : null,
+    }
+  })
+}
+
+export async function getMovieVideos(id, { signal } = {}) {
+  return requestTMDB(`/movie/${id}/videos`, { signal })
 }

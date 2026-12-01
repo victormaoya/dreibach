@@ -1,73 +1,187 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { Play, Info, Star } from 'lucide-react'
+import { Play, Info, Star, ChevronLeft, ChevronRight } from 'lucide-react'
+
+import useHeroRecommendations from '../../hooks/useHeroRecommendations'
+import { getMovieVideos } from '../../services/movieService'
+import { getTVShowVideos } from '../../services/tvService'
+import { selectTrailer } from '../../services/heroService'
 import './Hero.css'
 
 function Hero() {
+  const { recommendations, isLoading, error } = useHeroRecommendations()
+
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [controlsRevealed, setControlsRevealed] = useState(false)
+
+  useEffect(() => {
+    if (isHovered || isFocused || recommendations.length < 2) return
+
+    const timeoutId = window.setTimeout(() => {
+      setActiveIndex((current) => (current + 1) % recommendations.length)
+    }, 7000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [activeIndex, isHovered, isFocused, recommendations.length])
+
+  const activeItem = recommendations[activeIndex]
+
+  function showPrevious() {
+    setActiveIndex((current) =>
+      current === 0 ? recommendations.length - 1 : current - 1,
+    )
+  }
+
+  function showNext() {
+    setActiveIndex((current) =>
+      current === recommendations.length - 1 ? 0 : current + 1,
+    )
+  }
+
+  async function handleWatchTrailer() {
+    const trailerWindow = window.open('about:blank', '_blank')
+
+    if (!trailerWindow) return
+
+    trailerWindow.opener = null
+
+    try {
+      const response =
+        activeItem.mediaType === 'movie'
+          ? await getMovieVideos(activeItem.id)
+          : await getTVShowVideos(activeItem.id)
+
+      const trailer = selectTrailer(response.results)
+
+      if (trailer) {
+        trailerWindow.location.href = `https://www.youtube.com/watch?v=${trailer.key}`
+      } else {
+        trailerWindow.close()
+      }
+    } catch {
+      trailerWindow.close()
+    }
+  }
+
+  if (isLoading) {
+    return <section className='hero hero--loading' />
+  }
+
+  if (error || !activeItem) {
+    return null
+  }
+
+  const detailsPath =
+    activeItem.mediaType === 'movie'
+      ? `/movies/${activeItem.id}`
+      : `/tv-shows/${activeItem.id}`
+
   return (
-    <section className='hero'>
-      {/* Background image */}
+    <section
+      className='hero'
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsFocused(false)
+        }
+      }}
+    >
       <img
+        key={activeItem.id}
         className='hero__image'
-        src='https://images.unsplash.com/photo-1446776811953-b23d57bd21aa'
+        src={activeItem.backdrop}
         alt=''
       />
 
-      {/* Image overlays */}
       <div className='hero__overlay' />
 
-      {/* Hero content */}
       <div className='hero__container'>
-        <div className='hero__content'>
+        <div className='hero__content' key={activeItem.id}>
           <span className='hero__eyebrow'>
             <span className='hero__indicator' />
-            Featured Film
+            Featured {activeItem.mediaType === 'movie' ? 'Film' : 'TV Show'}
           </span>
 
-          <h1 className='hero__title'>Interstellar</h1>
+          <h1 className='hero__title'>{activeItem.title}</h1>
 
           <div className='hero__metadata'>
-            <span>2014</span>
+            <span>{activeItem.year}</span>
             <span className='hero__separator'>•</span>
-            <span>2h 49m</span>
-            <span className='hero__separator'>•</span>
-            <span>Sci-Fi</span>
-            <span className='hero__separator'>•</span>
-            <span>Adventure</span>
+            <span>
+              {activeItem.mediaType === 'movie' ? 'Movie' : 'TV Show'}
+            </span>
           </div>
 
           <div className='hero__rating'>
             <Star size={16} fill='currentColor' />
-            <span>8.7</span>
-            <span className='hero__rating-label'>IMDb Rating</span>
+            <span>{activeItem.rating?.toFixed(1) || 'N/A'}</span>
+            <span className='hero__rating-label'>TMDB Rating</span>
           </div>
 
-          <p className='hero__description'>
-            When Earth becomes uninhabitable, a team of explorers embarks on a
-            journey through a wormhole in search of a new home for humanity.
-          </p>
+          <p className='hero__description'>{activeItem.overview}</p>
 
           <div className='hero__actions'>
-            <a
-              href='https://www.youtube.com/watch?v=zSWdZVtXT7E'
-              target='_blank'
-              rel='noopener noreferrer'
+            <button
+              type='button'
+              onClick={handleWatchTrailer}
               className='hero__button hero__button--primary'
             >
               <Play size={18} fill='currentColor' />
               Watch Trailer
-            </a>
+            </button>
 
-            <Link to='/movies' className='hero__button hero__button--secondary'>
+            <Link
+              to={detailsPath}
+              className='hero__button hero__button--secondary'
+            >
               <Info size={18} />
-              Explore Movies
+              More Details
             </Link>
           </div>
         </div>
 
-        <div className='hero__pagination'>
-          <span className='hero__pagination-line hero__pagination-line--active' />
-          <span className='hero__pagination-line' />
-          <span className='hero__pagination-line' />
+        <div
+          className={`hero__carousel-controls ${
+            controlsRevealed ? 'hero__carousel-controls--revealed' : ''
+          }`}
+          onMouseEnter={() => setControlsRevealed(true)}
+        >
+          <button
+            type='button'
+            className='hero__arrow'
+            onClick={showPrevious}
+            aria-label='Previous recommendation'
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <div className='hero__pagination'>
+            {recommendations.map((item, index) => (
+              <button
+                key={`${item.mediaType}-${item.id}`}
+                type='button'
+                className={`hero__pagination-line ${
+                  index === activeIndex ? 'hero__pagination-line--active' : ''
+                }`}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show recommendation ${index + 1}`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+              />
+            ))}
+          </div>
+
+          <button
+            type='button'
+            className='hero__arrow'
+            onClick={showNext}
+            aria-label='Next recommendation'
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
       </div>
     </section>

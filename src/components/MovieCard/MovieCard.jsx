@@ -1,6 +1,8 @@
-import { useWatchlist } from '../../context/WatchlistContext'
 import { Link } from 'react-router'
-import { Bookmark, Star, Film, Tv } from 'lucide-react'
+import { BookmarkPlus, BookmarkCheck, Star, Film, Tv } from 'lucide-react'
+
+import { useWatchlist } from '../../context/WatchlistContext'
+
 import './MovieCard.css'
 
 function MovieCard({ movie, mediaType = 'movie' }) {
@@ -51,8 +53,15 @@ function MovieCard({ movie, mediaType = 'movie' }) {
 
         {/* Rating */}
         <div className='movie-card__rating'>
-          <Star size={13} fill='currentColor' />
-          <span>{movie.rating.toFixed(1)}</span>
+          <Star
+            className='movie-card__rating-star'
+            size={14}
+            fill='none'
+            strokeWidth={1.8}
+          />
+          <span className='movie-card__rating-value'>
+            {movie.rating.toFixed(1)}
+          </span>
         </div>
 
         {/* Bookmark */}
@@ -69,7 +78,7 @@ function MovieCard({ movie, mediaType = 'movie' }) {
           }
           aria-pressed={isSaved}
         >
-          <Bookmark size={18} fill={isSaved ? 'currentColor' : 'none'} />
+          {isSaved ? <BookmarkCheck size={26} /> : <BookmarkPlus size={26} />}
         </button>
       </div>
 

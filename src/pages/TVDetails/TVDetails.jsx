@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, BookmarkPlus, BookmarkCheck } from 'lucide-react'
+
+import { useWatchlist } from '../../context/WatchlistContext'
 
 import {
   getTVDetails,
@@ -20,6 +22,7 @@ function TVDetails() {
   const { tvId } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist()
 
   const [show, setShow] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -31,6 +34,24 @@ function TVDetails() {
   const [seasonLoading, setSeasonLoading] = useState(false)
   const [seasonError, setSeasonError] = useState(null)
   const [seasonRetryCount, setSeasonRetryCount] = useState(0)
+
+  const showSaved = show ? isInWatchlist(show.id, 'tv') : false
+
+  function handleWatchlistToggle() {
+    if (showSaved) {
+      removeFromWatchlist(show.id, 'tv')
+      return
+    }
+
+    addToWatchlist({
+      id: show.id,
+      title: show.title,
+      year: show.firstAirDate ? show.firstAirDate.slice(0, 4) : 'Unknown',
+      poster: show.poster,
+      rating: show.rating,
+      mediaType: 'tv',
+    })
+  }
 
   function handleBack() {
     if (location.state?.fromDreibach) {
@@ -241,6 +262,19 @@ function TVDetails() {
           <span>Status</span>
           <strong>{show.status || 'Unknown'}</strong>
         </div>
+      </section>
+
+      <section className='tv-details__actions'>
+        <button
+          className='action-button'
+          type='button'
+          onClick={handleWatchlistToggle}
+          aria-pressed={showSaved}
+        >
+          {showSaved ? <BookmarkCheck size={18} /> : <BookmarkPlus size={18} />}
+
+          {showSaved ? 'In Watchlist' : 'Add to Watchlist'}
+        </button>
       </section>
 
       <section className='tv-genres'>

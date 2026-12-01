@@ -227,3 +227,7 @@ export function normalizeTVSeason(season) {
     })),
   }
 }
+
+export async function getTVShowVideos(id, { signal } = {}) {
+  return requestTMDB(`/tv/${id}/videos`, { signal })
+}
