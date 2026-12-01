@@ -1,4 +1,3 @@
-
 .tv-details {
   min-height: 100vh;
   padding-bottom: var(--space-20);
@@ -88,6 +87,16 @@
 .tv-details__retry:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
+}
+
+/* DETAILS ACTIONS */
+
+.tv-details__actions {
+  width: min(88%, 1200px);
+  margin: var(--space-6) auto 0;
+
+  display: flex;
+  align-items: center;
 }
 
 .tv-hero {
@@ -292,7 +301,6 @@
     margin-top: var(--space-8);
   }
 }
-
 
 .tv-genres {
   width: min(88%, 1200px);

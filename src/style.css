@@ -28,6 +28,10 @@
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.14);
 
+  /* Status & Accent Colors */
+  --color-success: #46d369;
+  --color-rating: #e50914;
+
   /* Typography scale */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -186,8 +190,58 @@ ol {
   background: #50596b;
 }
 
+/* ====================
+    6. ACTION BUTTONS
+==================== */
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  min-height: 42px;
+  padding: 0 var(--space-4);
+
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.action-button:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.action-button[aria-pressed='true'] {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.action-button[aria-pressed='true'] svg {
+  color: var(--color-success);
+}
+
+.action-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 /* ===========================
-    6. MOTION PREFERENCES
+    7. MOTION PREFERENCES
 =========================== */
 
 @media (prefers-reduced-motion: reduce) {
